@@ -15,6 +15,10 @@ it('resolves ember icons to .js modules, so babel precompiles their templates', 
 it('emits a template that babel-plugin-ember-template-compilation can precompile', async () => {
   const code = await EmberCompiler('<svg width="1.2em" height="1.2em"></svg>', 'test', 'icon', {} as any)
 
-  expect(code).toContain('import { template } from "@ember/template-compiler"')
-  expect(code).toContain('template("<svg ...attributes width=\\"1.2em\\" height=\\"1.2em\\"></svg>")')
+  expect(code).toMatchInlineSnapshot(`
+    "import { template } from "@ember/template-compiler";
+
+    const Icon = template("<svg ...attributes width=\\"1.2em\\" height=\\"1.2em\\"></svg>")
+    export default Icon;"
+  `)
 })
