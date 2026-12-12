@@ -10,7 +10,7 @@
   "homepage": "https://github.com/unplugin/unplugin-icons#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/unplugin/unplugin-icons.git"
+    "url": "git+https://github.com/unplugin/unplugin-icons.git"
   },
   "bugs": "https://github.com/unplugin/unplugin-icons/issues",
   "exports": {
@@ -130,6 +130,7 @@
   "devDependencies": {
     "@antfu/eslint-config": "catalog:build",
     "@antfu/utils": "catalog:build",
+    "@arethetypeswrong/core": "catalog:build",
     "@iconify/json": "catalog:iconify",
     "@iconify/types": "catalog:iconify",
     "@svgr/core": "catalog:react",
@@ -147,5 +148,8 @@
     "typescript": "catalog:build",
     "vite": "catalog:build",
     "vitest": "catalog:build"
+  },
+  "inlinedDependencies": {
+    "@antfu/utils": "9.3.0"
   }
 }

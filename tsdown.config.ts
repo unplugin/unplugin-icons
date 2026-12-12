@@ -1,13 +1,20 @@
 import * as fsPromises from 'node:fs/promises'
-import { defineConfig } from 'tsdown'
+import { defineConfig } from 'tsdown/config'
 
 const RE_DTS_EXTENSION = /\.d\.ts$/
 
 export default defineConfig({
   entry: ['src/*.ts'],
   dts: true,
-  external: ['vue', 'vite', 'rollup', '@iconify/json/package.json'],
-  inlineOnly: ['@antfu/utils'],
+  deps: {
+    neverBundle: ['vue', 'vite', 'rollup', '@iconify/json/package.json'],
+    onlyBundle: ['@antfu/utils'],
+  },
+  publint: true,
+  attw: {
+    profile: 'esm-only',
+    level: 'error',
+  },
   exports: {
     async customExports(exp) {
       // replace this for await with `import { glob } from 'node:fs/promises'

@@ -30,15 +30,16 @@ catalogs:
     '@antfu/eslint-config': ^7.7.3
     '@antfu/install-pkg': ^1.1.0
     '@antfu/utils': ^9.3.0
+    '@arethetypeswrong/core': ^0.18.5
     '@svgx/core': ^1.0.2
     '@types/node': ^25.9.6
     bumpp: ^10.4.1
     eslint: ^9.39.2
     local-pkg: ^1.2.1
     obug: ^2.2.1
-    publint: ^0.3.24
+    publint: ^0.3.25
     rollup: ^4.63.1
-    tsdown: ^0.20.3
+    tsdown: ^0.23.7
     tsx: ^4.23.13
     typescript: ^5.9.3
     unplugin: ^3.3.0
