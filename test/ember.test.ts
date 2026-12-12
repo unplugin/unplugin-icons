@@ -4,7 +4,7 @@ import Icons from '../src/vite'
 
 function resolve(id: string) {
   const plugin = Icons({ compiler: 'ember' }) as any
-  return plugin.resolveId(id)
+  return (plugin.resolveId.handler ?? plugin.resolveId)(id)
 }
 
 it('resolves ember icons to .js modules, so babel precompiles their templates', () => {
