@@ -36,6 +36,8 @@ const unplugin = createUnplugin<Options | undefined>((options = {}) => {
           switch (compiler) {
             case 'astro':
               return `${res}.astro`
+            case 'ember':
+              return `${res}.js`
             case 'jsx':
               return `${res}.jsx`
             case 'qwik':
