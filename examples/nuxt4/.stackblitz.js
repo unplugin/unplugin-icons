@@ -5,8 +5,14 @@ updatePackageJson()
 async function updatePackageJson() {
   const filename = './package.json'
   try {
-    const contents = await fsPromises.readFile(filename, 'utf-8')
-    const updatedContent = contents.replace('link:../..', 'latest')
+    const contents = await fsPromises.readFile(filename, { encoding: 'utf-8' })
+    const updatedContent = contents.replaceAll(
+      'link:../..',
+      'latest',
+    ).replaceAll(
+      'catalog:',
+      'latest',
+    )
     await fsPromises.writeFile(filename, updatedContent)
   }
   catch (err) {
