@@ -1,10 +1,13 @@
 import type { Awaitable } from '@antfu/utils'
+import type { CustomHMRIconLoader } from '@iconify/utils/lib/loader/types'
 import type { CustomCompiler } from './core/compilers/types'
 
 export type CustomIconLoader = (name: string) => Awaitable<string | undefined>
 export type IconCustomizer = (collection: string, icon: string, props: Record<string, string>) => Awaitable<void>
 export type InlineCollection = Record<string, string | (() => Awaitable<string | undefined>)>
 export type { CustomCompiler }
+
+export type CustomCollectionIconLoader = CustomIconLoader | InlineCollection | CustomHMRIconLoader
 
 export interface Options {
   /**
@@ -31,7 +34,7 @@ export interface Options {
   /**
    * Loader for custom loaders
    */
-  customCollections?: Record<string, CustomIconLoader | InlineCollection>
+  customCollections?: Record<string, CustomCollectionIconLoader>
 
   /**
    * Icon customizer
@@ -67,10 +70,11 @@ export interface Options {
    *
    * - none: plain SVG content
    * - raw: an ESM module with a default exported string of the SVG HTML
+   * - vue-vapor: Vue 3.6+ Vapor mode component, for apps mounted without VDOM interop
    *
    * @default (detect automatically, fallback to 'vue3')
    */
-  compiler?: 'astro' | 'ember' | 'jsx' | 'marko' | 'none' | 'solid' | 'svelte' | 'raw' | 'vue3' | 'web-components' | 'qwik' | CustomCompiler
+  compiler?: 'astro' | 'ember' | 'jsx' | 'marko' | 'none' | 'solid' | 'svelte' | 'raw' | 'vue3' | 'vue-vapor' | 'web-components' | 'qwik' | CustomCompiler
 
   /**
    * JSX style, works only when compiler set to `jsx`
