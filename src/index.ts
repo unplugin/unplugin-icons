@@ -13,12 +13,11 @@ const unplugin = createUnplugin<Options | undefined>((options = {}) => {
     name: 'unplugin-icons',
     enforce: 'pre',
     resolveId: {
-      filter: {
-        id: iconPathRE,
-      },
+      filter: { id: iconPathRE },
       handler(id) {
-        if (!isIconPath(id))
+        if (!isIconPath(id)) {
           return null
+        }
         const normalizedId = normalizeIconPath(id)
         // fix issue 322
         const queryIndex = normalizedId.indexOf('?')
@@ -53,12 +52,11 @@ const unplugin = createUnplugin<Options | undefined>((options = {}) => {
       },
     },
     load: {
-      filter: {
-        id: iconPathRE,
-      },
+      filter: { id: iconPathRE },
       async handler(id) {
-        if (!isIconPath(id))
+        if (!isIconPath(id)) {
           return null
+        }
         const {
           config,
           resolveVirtualIconPath,
