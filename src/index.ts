@@ -21,33 +21,35 @@ const unplugin = createUnplugin<Options | undefined>((options = {}) => {
         const normalizedId = normalizeIconPath(id)
         // fix issue 322
         const queryIndex = normalizedId.indexOf('?')
-        const res = `${(queryIndex > -1 ? normalizedId.slice(0, queryIndex) : normalizedId)
+        const base = (queryIndex > -1 ? normalizedId.slice(0, queryIndex) : normalizedId)
           .replace(RE_EXTENSION, '')
-          .replace(RE_LEADING_SLASH, '')}${queryIndex > -1 ? `?${normalizedId.slice(queryIndex + 1)}` : ''}`
+          .replace(RE_LEADING_SLASH, '')
+        const query = queryIndex > -1 ? `?${normalizedId.slice(queryIndex + 1)}` : ''
+        const res = `${base}${query}`
         const resolved = resolveIconsPath(res)
         // accept raw compiler from query params
         const compiler = resolved?.query?.raw === 'true' ? 'raw' : options.compiler
         if (compiler && typeof compiler !== 'string') {
           const ext = compiler.extension
           if (ext)
-            return `${res}.${ext.startsWith('.') ? ext.slice(1) : ext}`
+            return `${base}.${ext.startsWith('.') ? ext.slice(1) : ext}${query}`
         }
         else {
           switch (compiler) {
             case 'astro':
-              return `${res}.astro`
+              return `${base}.astro${query}`
             case 'ember':
-              return `${res}.js`
+              return `${base}.js${query}`
             case 'jsx':
-              return `${res}.jsx`
+              return `${base}.jsx${query}`
             case 'qwik':
-              return `${res}.jsx`
+              return `${base}.jsx${query}`
             case 'marko':
-              return `${res}.marko`
+              return `${base}.marko${query}`
             case 'svelte':
-              return `${res}.svelte`
+              return `${base}.svelte${query}`
             case 'solid':
-              return `${res}.tsx`
+              return `${base}.tsx${query}`
           }
         }
         return res
